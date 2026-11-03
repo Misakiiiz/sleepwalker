@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entre as Ruínas | Uma história</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gruppo&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HIFAS LATERAIS -->
+    <div class="fungus fungus-left">
+        <svg viewBox="0 0 150 700">
+            <path d="M0 0 Q60 100 35 190 T80 350 T20 520 T70 700"/>
+            <path d="M35 190 Q90 150 110 90"/>
+            <path d="M50 270 Q10 240 0 200"/>
+            <path d="M80 350 Q130 320 140 260"/>
+            <path d="M50 470 Q100 450 120 400"/>
+            <path d="M20 520 Q80 560 100 620"/>
+        </svg>
+    </div>
+
+    <div class="fungus fungus-right">
+        <svg viewBox="0 0 150 700">
+            <path d="M150 0 Q90 100 115 190 T70 350 T130 520 T80 700"/>
+            <path d="M115 190 Q60 150 40 90"/>
+            <path d="M100 270 Q140 240 150 200"/>
+            <path d="M70 350 Q20 320 10 260"/>
+            <path d="M100 470 Q50 450 30 400"/>
+            <path d="M130 520 Q70 560 50 620"/>
+        </svg>
+    </div>
+
+    <header>
+        <a href="#" class="logo" onclick="showPage('home')">
+            SLEEP<span>WALKER</span>
+        </a>
+
+        <nav>
+            <a href="#" onclick="showPage('home')">Início</a>
+            <a href="#" onclick="showPage('chapters')">Capítulos</a>
+            <a href="#" onclick="showPage('characters')">Personagens</a>
+            <a href="#" onclick="showPage('author')">Autor</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+        <section id="home" class="page active">
+
+            <div class="cover">
+                <div class="cover-content">
+
+                    <span class="subtitle">UMA AU WENCLAIR</span>
+
+                    <h1>SLEEP<span>WALKER</span></h1>
+
+                    <p>
+                        Uma festa de halloween sai um pouco do controle quando os convidados são
+                        infectados por um vírus que os transforma em zumbis e apenas Enid e
+                        Wednesday têm um plano para se salvar.
+                    </p>
+
+                    <button onclick="showPage('chapters')">
+                        COMEÇAR A LER →
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="home-info">
+
+                <div class="latest">
+                    <span class="subtitle">ÚLTIMA PUBLICAÇÃO</span>
+
+                    <h3 id="latestTitle">Capítulo 01</h3>
+
+                    <p id="latestDate">Publicado em 03.11.2026</p>
+
+                    <a href="capitulo-01.html">
+                        CONTINUAR LENDO ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CAPÍTULOS -->
+        <section id="chapters" class="page inner-page">
+
+            <span class="subtitle">ARQUIVO DE LEITURA</span>
+
+            <h1><em>CAPÍTULOS</em></h1>
+
+            <p class="section-description">
+                Cada mordida contém um pedaço da história. Clique em um capítulo para ler.
+            </p>
+
+            <div id="chapterList" class="chapter-list"></div>
+
+        </section>
+
+
+        <!-- PERSONAGENS -->
+        <section id="characters" class="page inner-page">
+
+            <span class="subtitle"></span>
+
+            <h1>OS <em>PERSONAGENS</em></h1>
+
+            <p class="section-description">
+                Conheça os personagens que fazem parte dessa história.
+            </p>
+
+            <div id="characterList" class="character-list"></div>
+
+        </section>
+
+
+        <!-- AUTOR -->
+        <section id="author" class="page inner-page">
+
+            <span class="subtitle"></span>
+
+            <h1>SOBRE O <em>AUTOR</em></h1>
+
+            <div class="author-card">
+
+                <div class="author-photo">
+                    <img
+                        src="images/wenclair.png"
+                        alt="Wenclair"
+                    >
+                </div>
+
+                <div class="author-text">
+
+                    <h2>NINO</h2>
+
+                    <p>
+                        Nino, @vampzjenna no tt
+                    </p>
+
+                    <p>
+                       Autor de outras fics como actually 
+                        romantic e várias oneshots (moonlight, coincidências, back to december e etc) 
+                        todas disponibilizadas no drive da @dailywencIair desde que o ao3 caiu 😃 aproveitem
+                    </p>
+
+                    <div class="social-links">
+                        <a href="https://x.com/vampzjenna" target="_blank">TWITTER / X ↗</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>SLEEPWALKER © 2026</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
