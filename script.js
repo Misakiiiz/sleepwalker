@@ -5,6 +5,16 @@
 
 const chapters = [
     {
+        title: "Sleepwalker",
+        date: "03.11.2026",
+        file: "sleepwalker.html"
+    },
+    {
+        title: "Enid POV",
+        date: "03.11.2026",
+        file: "enidPov.html"
+    },
+    {
         title: "Dia 1",
         date: "03.11.2026",
         file: "capitulo-01.html"
@@ -306,3 +316,150 @@ function createChapterMenu() {
 renderChapters();
 renderCharacters();
 createChapterMenu();
+
+
+// ==============================
+// SELETOR DE IDIOMA
+// ==============================
+
+const languageOptions = [
+    { code: "pt", label: "PT" },
+    { code: "en", label: "EN" },
+    { code: "es", label: "ES" }
+];
+
+function getStoredLanguage() {
+    return localStorage.getItem("sleepwalker-language") || "pt";
+}
+
+function setTranslateCookie(language) {
+    const value = language === "pt"
+        ? "/pt/pt"
+        : `/pt/${language}`;
+
+    document.cookie = `googtrans=${value}; path=/`;
+
+    if (window.location.hostname) {
+        document.cookie = `googtrans=${value}; domain=${window.location.hostname}; path=/`;
+    }
+}
+
+function setPageLanguage(language, reload = true) {
+    localStorage.setItem("sleepwalker-language", language);
+    setTranslateCookie(language);
+
+    if (reload) {
+        window.location.reload();
+    }
+}
+
+function createLanguageSwitcher() {
+    const nav = document.querySelector("header nav");
+
+    if (!nav || document.querySelector(".language-switcher")) {
+        return;
+    }
+
+    const currentLanguage = getStoredLanguage();
+    const switcher = document.createElement("div");
+
+    switcher.className = "language-switcher";
+    switcher.innerHTML = `
+        <button
+            class="language-button"
+            id="languageButton"
+            type="button"
+            aria-label="Alterar idioma"
+            aria-expanded="false"
+        >
+            <span class="language-globe">◉</span>
+            <span class="language-current">${currentLanguage.toUpperCase()}</span>
+        </button>
+        <div class="language-menu" id="languageMenu">
+            ${languageOptions.map(option => `
+                <button
+                    type="button"
+                    class="${option.code === currentLanguage ? "active" : ""}"
+                    data-language="${option.code}"
+                >
+                    <span>${option.label}</span>
+                    <span>${option.code === "pt" ? "Português" : option.code === "en" ? "English" : "Español"}</span>
+                </button>
+            `).join("")}
+        </div>
+    `;
+
+    nav.appendChild(switcher);
+
+    const button = switcher.querySelector(".language-button");
+    const menu = switcher.querySelector(".language-menu");
+
+    button.addEventListener("click", event => {
+        event.stopPropagation();
+        const isOpen = menu.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    switcher.querySelectorAll("[data-language]").forEach(option => {
+        option.addEventListener("click", () => {
+            setPageLanguage(option.dataset.language);
+        });
+    });
+
+    document.addEventListener("click", () => {
+        menu.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            menu.classList.remove("open");
+            button.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
+window.googleTranslateElementInit = function () {
+    if (!window.google || !window.google.translate) return;
+
+    new window.google.translate.TranslateElement({
+        pageLanguage: "pt",
+        includedLanguages: "pt,en,es",
+        autoDisplay: false
+    }, "google_translate_element");
+};
+
+createLanguageSwitcher();
+
+const googleTranslateContainer = document.createElement("div");
+googleTranslateContainer.id = "google_translate_element";
+googleTranslateContainer.hidden = true;
+document.body.appendChild(googleTranslateContainer);
+
+function hideGoogleTranslateBanner() {
+    document.querySelectorAll(
+        ".goog-te-banner-frame, iframe.goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame"
+    ).forEach(element => {
+        element.style.setProperty("display", "none", "important");
+        element.style.setProperty("visibility", "hidden", "important");
+        element.style.setProperty("height", "0", "important");
+    });
+
+    document.body.style.top = "0px";
+}
+
+hideGoogleTranslateBanner();
+
+if ("MutationObserver" in window) {
+    const bannerObserver = new MutationObserver(hideGoogleTranslateBanner);
+    bannerObserver.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+}
+
+if (!document.querySelector('script[src*="translate.google.com/translate_a/element.js"]')) {
+    const translateScript = document.createElement("script");
+    translateScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    document.head.appendChild(translateScript);
+}

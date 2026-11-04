@@ -117,6 +117,112 @@ nav a:hover {
     color: var(--light-green);
 }
 
+/* SELETOR DE IDIOMA */
+
+.language-switcher {
+    position: relative;
+    margin-left: 5px;
+}
+
+.language-button {
+    min-width: 62px;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid #998d7e55;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.language-button:hover {
+    border-color: var(--light-green);
+}
+
+.language-globe {
+    color: var(--light-green);
+    font-size: 13px;
+    line-height: 1;
+}
+
+.language-menu {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    width: 150px;
+    padding: 6px;
+    border: 1px solid #998d7e55;
+    border-radius: 8px;
+    background: var(--card);
+    box-shadow: 0 12px 30px #00000055;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: .2s;
+    z-index: 50;
+}
+
+.language-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.language-menu button {
+    width: 100%;
+    min-height: 38px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 10px;
+}
+
+.language-menu button span:first-child {
+    color: var(--cream);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.language-menu button:hover,
+.language-menu button.active {
+    background: var(--green);
+    color: var(--cream);
+}
+
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+}
+
+iframe.goog-te-banner-frame,
+iframe[id^=":"],
+body > .skiptranslate,
+html.translated-ltr body > .skiptranslate,
+html.translated-rtl body > .skiptranslate {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+}
+
+body {
+    top: 0 !important;
+    position: static !important;
+}
+
 /* PÁGINAS */
 
 .page {
@@ -466,6 +572,10 @@ footer {
 
     nav a {
         font-size: 10px;
+    }
+
+    .language-switcher {
+        margin-left: 0;
     }
 
     .cover {
