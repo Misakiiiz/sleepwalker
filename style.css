@@ -440,6 +440,31 @@ body {
     margin-bottom: 45px;
 }
 
+.author-note {
+    margin: 0 0 45px;
+    padding: 18px 22px;
+    border: 1px solid #998d7e55;
+    border-radius: 2px;
+    background: #3f383322;
+}
+
+.author-note .subtitle {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--light-green);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.author-note p {
+    margin: 0;
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
 .reading-content {
     font-family: Georgia, serif;
     font-size: 16px;

@@ -39,6 +39,11 @@ const chapters = [
         date: "03.11.2026",
         file: "capitulo-05.html"
     },
+         {
+        title: "Dia 6",
+        date: "03.11.2026",
+        file: "capitulo-06.html"
+    },
 ];
 
 
@@ -310,12 +315,49 @@ function createChapterMenu() {
 
 
 // ==============================
+// NOTA DA AUTORA
+// ==============================
+
+const authorNotes = {
+    "capitulo-06.html": "Esse capítulo vai pra pessoa que nunca me deixou desistir de sleepwalker e fez outras pessoas gostarem dela também. anna, meu amor, muito obrigado por existir. essa história só existe por sua causa. te amo <3"
+};
+
+function createAuthorNote() {
+    const readingDate = document.querySelector(".reading-date");
+
+    if (
+        document.body.dataset.page !== "chapter" ||
+        !readingDate ||
+        document.querySelector(".author-note")
+    ) {
+        return;
+    }
+
+    const chapterFile = window.location.pathname.split("/").pop();
+    const noteText = authorNotes[chapterFile];
+
+    if (!noteText) return;
+
+    const note = document.createElement("aside");
+    note.className = "author-note";
+    note.innerHTML = `
+        <span class="subtitle">NOTA DO AUTOR</span>
+        <p></p>
+    `;
+    note.querySelector("p").textContent = noteText;
+
+    readingDate.insertAdjacentElement("afterend", note);
+}
+
+
+// ==============================
 // INICIALIZAÇÃO
 // ==============================
 
 renderChapters();
 renderCharacters();
 createChapterMenu();
+createAuthorNote();
 
 
 // ==============================
