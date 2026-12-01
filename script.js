@@ -44,6 +44,11 @@ const chapters = [
         date: "03.11.2026",
         file: "capitulo-06.html"
     },
+    {
+            title: "Dia 7",
+            date: "07.11.2026",
+            file: "capitulo-07.html"
+    },
 ];
 
 
